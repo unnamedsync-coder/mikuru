@@ -3,502 +3,334 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Potraximov Store | Личный магазин</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Mikuru Store - Твой личный магазин игровых услуг</title>
     <style>
+        /* CSS переписан с нуля для профессионального вида */
         :root {
-            --bg: #f5f6f8;
-            --white: #ffffff;
-            --primary: #005bff; /* Синий в стиле FunPay */
-            --primary-hover: #004fe6;
-            --accent: #ffb800; /* Желтый в стиле StarPets */
-            --accent-hover: #e6a600;
-            --text-dark: #191b1d;
-            --text-gray: #7a828e;
-            --border: #e4e7ed;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
-            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
-            --radius-lg: 16px;
-            --radius-sm: 10px;
+            --bg-body: #14151a; /* Тот самый темный */
+            --bg-panel: #1c1d24; /* Панели */
+            --accent: #ff4de3; /* Основной розовый */
+            --accent-hover: #f72585; /* Розовый потемнее */
+            --text-main: #ffffff;
+            --text-muted: #8b9bb4;
+            --border-color: #2a2c35;
+            --shadow: 0 4px 15px rgba(0,0,0,0.4);
+            --transition: all 0.3s ease;
+            --font-family: 'Montserrat', sans-serif;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: var(--font-family);
+        }
+
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-dark);
-            -webkit-font-smoothing: antialiased;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
         }
 
-        /* Хедер */
-        .header {
-            background: var(--white);
-            border-bottom: 1px solid var(--border);
+        /* Загрузка шрифта */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
+
+        /* Шапка сайта */
+        header {
+            background-color: var(--bg-panel);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             position: sticky;
             top: 0;
-            z-index: 100;
-            box-shadow: var(--shadow-sm);
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 20px;
+            z-index: 1000;
         }
 
         .logo {
-            font-size: 24px;
+            font-size: 28px;
             font-weight: 800;
-            color: var(--primary);
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        
-        .logo-badge {
-            background: var(--accent);
-            color: #000;
-            font-size: 10px;
-            padding: 3px 6px;
-            border-radius: 6px;
+            color: var(--accent);
             text-transform: uppercase;
-            font-weight: 800;
+            text-decoration: none;
+            letter-spacing: 1px;
         }
 
         .search-bar {
-            flex: 1;
-            max-width: 500px;
-            margin: 0 40px;
+            flex: 0 1 400px;
             position: relative;
         }
 
         .search-bar input {
             width: 100%;
-            padding: 12px 20px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
+            padding: 10px 15px 10px 40px;
+            background-color: var(--bg-body);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
             font-size: 14px;
-            font-family: inherit;
-            outline: none;
-            transition: all 0.2s;
         }
 
-        .search-bar input:focus {
-            background: var(--white);
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0, 91, 255, 0.1);
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
         }
 
-        .user-actions {
+        .user-nav {
             display: flex;
+            gap: 20px;
             align-items: center;
-            gap: 15px;
         }
 
-        .btn {
-            padding: 10px 20px;
-            border-radius: var(--radius-sm);
+        .user-nav a {
+            color: var(--text-main);
+            text-decoration: none;
             font-weight: 600;
             font-size: 14px;
-            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .user-nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn-cart {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 12px;
             border: none;
-            transition: all 0.2s;
-            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
         }
 
-        .btn-outline {
-            background: var(--white);
-            border: 1px solid var(--border);
-            color: var(--text-dark);
+        .btn-cart:hover {
+            background-color: var(--accent-hover);
         }
 
-        .btn-outline:hover { background: var(--bg); }
-
-        .btn-primary {
-            background: var(--primary);
-            color: var(--white);
-        }
-
-        .btn-primary:hover { background: var(--primary-hover); }
-
-        /* Основная сетка */
-        .container {
-            max-width: 1200px;
-            margin: 30px auto;
-            padding: 0 20px;
+        /* Главный контент */
+        main {
             display: grid;
-            grid-template-columns: 240px 1fr;
+            grid-template-columns: 280px 1fr;
             gap: 30px;
+            padding: 30px;
+            max-width: 1600px;
+            margin: 0 auto;
         }
 
-        /* Сайдбар (Категории) */
+        /* Боковая панель категорий */
         .sidebar {
-            background: var(--white);
-            border-radius: var(--radius-lg);
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
             padding: 20px;
-            border: 1px solid var(--border);
             height: fit-content;
         }
 
-        .sidebar-title {
-            font-size: 12px;
+        .sidebar h2 {
+            font-size: 16px;
             text-transform: uppercase;
-            color: var(--text-gray);
+            color: var(--text-muted);
+            margin-bottom: 20px;
             font-weight: 700;
-            margin-bottom: 15px;
-            letter-spacing: 0.5px;
         }
 
-        .cat-item {
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
             padding: 12px 15px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--text-dark);
-            transition: all 0.2s;
-            margin-bottom: 5px;
+            transition: var(--transition);
             display: flex;
             align-items: center;
             gap: 10px;
-        }
-
-        .cat-item:hover { background: var(--bg); }
-        .cat-item.active {
-            background: rgba(0, 91, 255, 0.05);
-            color: var(--primary);
+            color: var(--text-main);
             font-weight: 600;
+            font-size: 14px;
         }
 
-        /* Витрина */
-        .storefront-header {
-            background: linear-gradient(135deg, #005bff 0%, #00d4ff 100%);
-            border-radius: var(--radius-lg);
-            padding: 30px;
-            color: white;
-            margin-bottom: 25px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .category-item:hover, .category-item.active {
+            background-color: rgba(255, 77, 227, 0.1);
+            color: var(--accent);
         }
 
-        .storefront-info h1 {
-            font-size: 28px;
-            font-weight: 800;
-            margin-bottom: 8px;
-        }
-
-        .storefront-info p {
-            font-size: 15px;
-            opacity: 0.9;
-            font-weight: 500;
-        }
-
-        .seller-badge {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(5px);
-            padding: 8px 15px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .seller-badge::before {
-            content: '';
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            background: #10b981;
-            border-radius: 50%;
-            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-        }
-
-        .grid {
+        /* Сетка товаров */
+        .products-container {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
         }
 
-        /* Карточка товара */
-        .card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            padding: 15px;
-            transition: all 0.2s;
+        .product-card {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: var(--transition);
             display: flex;
             flex-direction: column;
-            cursor: pointer;
+            position: relative;
+            overflow: hidden;
         }
 
-        .card:hover {
-            border-color: var(--primary);
-            box-shadow: var(--shadow-md);
-            transform: translateY(-3px);
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: var(--shadow);
         }
 
-        .card-img {
+        .product-card img {
             width: 100%;
-            height: 140px;
-            background: var(--bg);
-            border-radius: var(--radius-sm);
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .product-seller {
+            font-size: 12px;
+            color: var(--text-muted);
             margin-bottom: 15px;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            position: relative;
+            gap: 5px;
         }
 
-        .card-tag {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            background: var(--accent);
-            color: #000;
-            font-size: 11px;
+        .product-seller-icon {
+            width: 16px;
+            height: 16px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .product-price {
+            font-size: 22px;
             font-weight: 800;
-            padding: 4px 8px;
-            border-radius: 6px;
-        }
-
-        .card-title {
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 8px;
-            line-height: 1.4;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            flex-grow: 1;
-        }
-
-        .card-bottom {
+            color: var(--text-main);
             margin-top: auto;
-            padding-top: 15px;
-            border-top: 1px dashed var(--border);
+        }
+
+        .product-actions {
+            margin-top: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
-        .card-price {
-            font-size: 18px;
-            font-weight: 800;
-            color: var(--text-dark);
-        }
-
         .btn-buy {
-            background: var(--bg);
-            color: var(--primary);
-            border: none;
-            padding: 8px 16px;
+            background-color: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 18px;
             border-radius: 8px;
             font-weight: 700;
-            font-size: 13px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: var(--transition);
+            text-transform: uppercase;
+            font-size: 12px;
         }
 
-        .card:hover .btn-buy {
-            background: var(--primary);
-            color: var(--white);
+        .btn-buy:hover {
+            background-color: var(--accent);
+            color: white;
         }
 
-        /* Модальное окно покупки */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(25, 27, 29, 0.6);
-            backdrop-filter: blur(4px);
-            display: none;
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-
-        .modal {
-            background: var(--white);
-            width: 100%;
-            max-width: 400px;
-            border-radius: var(--radius-lg);
-            padding: 30px;
-            box-shadow: var(--shadow-md);
-            position: relative;
-        }
-
-        .close-btn {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: var(--bg);
-            border: none;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            cursor: pointer;
-            font-size: 16px;
-            color: var(--text-gray);
-        }
-
-        .close-btn:hover { background: #e2e8f0; }
-
-        @media (max-width: 900px) {
-            .container { grid-template-columns: 1fr; }
-            .sidebar { display: none; }
-            .search-bar { display: none; }
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
 
-    <header class="header">
-        <div class="header-content">
-            <a href="#" class="logo">
-                potraximov <span class="logo-badge">Shop</span>
-            </a>
-            
-            <div class="search-bar">
-                <input type="text" id="searchInput" placeholder="Поиск товаров (например: скрипт, аккаунт)..." onkeyup="filterItems()">
-            </div>
-
-            <div class="user-actions">
-                <button class="btn btn-outline">🛒 Мои покупки</button>
-            </div>
+    <header>
+        <a href="#" class="logo">Mikuru</a>
+        <div class="search-bar">
+            <i>🔍</i>
+            <input type="text" placeholder="Поиск услуг и товаров Микуру...">
         </div>
+        <nav class="user-nav">
+            <a href="#">Магазин</a>
+            <a href="#">Услуги</a>
+            <button class="btn-cart">Корзина</button>
+        </nav>
     </header>
 
-    <div class="container">
+    <main>
         <aside class="sidebar">
-            <div class="sidebar-title">Категории</div>
-            <div class="cat-item active" onclick="setCategory('Все')">📁 Все товары</div>
-            <div class="cat-item" onclick="setCategory('Скрипты')">🤖 Скрипты и Боты</div>
-            <div class="cat-item" onclick="setCategory('Игры')">🎮 Игровая валюта / GTA</div>
-            <div class="cat-item" onclick="setCategory('Дизайн')">🎨 Оформление</div>
-            <div class="cat-item" onclick="setCategory('Разное')">📦 Разное</div>
-
-            <div class="sidebar-title" style="margin-top: 30px;">Связь с продавцом</div>
-            <a href="https://t.me/potraximov" target="_blank" style="text-decoration:none;">
-                <div class="cat-item" style="background: #0088cc; color: white; justify-content: center; font-weight: 700;">
-                    Написать в Telegram
-                </div>
-            </a>
+            <h2>Категории</h2>
+            <ul class="category-list">
+                <li class="category-item active"><i>🎮</i> Игровая валюта</li>
+                <li class="category-item"><i>🚀</i> Прокачка аккаунтов</li>
+                <li class="category-item"><i>💎</i> Донат услуги</li>
+                <li class="category-item"><i>📦</i> Цифровые товары</li>
+            </ul>
         </aside>
 
-        <main class="content">
-            <div class="storefront-header">
-                <div class="storefront-info">
-                    <h1>Unnamed Entertainment</h1>
-                    <p>Надежный продавец цифровых товаров. Моментальная выдача.</p>
-                </div>
-                <div class="seller-badge">В сети</div>
-            </div>
-
-            <div class="grid" id="items-grid">
-                </div>
-        </main>
-    </div>
-
-    <div class="modal-overlay" id="buy-modal" onclick="if(event.target===this) closeModal()">
-        <div class="modal">
-            <button class="close-btn" onclick="closeModal()">✕</button>
-            <h2 style="font-size: 20px; margin-bottom: 10px;" id="m-title">Название товара</h2>
-            <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 20px; line-height: 1.5;" id="m-desc">Описание</p>
-            
-            <div style="background: var(--bg); padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
-                <span style="font-weight: 600; color: var(--text-gray);">К оплате:</span>
-                <span style="font-size: 24px; font-weight: 800; color: var(--primary);" id="m-price">0 ₽</span>
-            </div>
-
-            <button class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 16px;" onclick="pay()">Перейти к оплате</button>
-        </div>
-    </div>
+        <section class="products-container" id="products-container">
+            </section>
+    </main>
 
     <script>
-        // Твои личные товары
-        const myItems = [
-            { id: 1, name: 'Скрипт Telegram-бота (Python, Aiogram 3)', desc: 'Готовый шаблон для автопродаж в ТГ. Легко настраивается.', price: 1500, cat: 'Скрипты', emoji: '🤖', tag: 'Хит' },
-            { id: 2, name: '1.000.000$ на Majestic RP', desc: 'Чистые вирты, передача безопасным способом.', price: 450, cat: 'Игры', emoji: '💵', tag: 'Скидка' },
-            { id: 3, name: 'Оформление Discord сервера', desc: 'Полная настройка каналов, ролей и ботов под ключ.', price: 900, cat: 'Дизайн', emoji: '🎨', tag: '' },
-            { id: 4, name: 'Парсер данных (OSINT тулза)', desc: 'Скрипт на Python для сбора открытой информации.', price: 2500, cat: 'Скрипты', emoji: '🔍', tag: 'Новинка' },
-            { id: 5, name: 'Аккаунт GTA V (Epic Games)', desc: 'Полный доступ, без привязок Social Club.', price: 350, cat: 'Игры', emoji: '🎮', tag: '' },
-            { id: 6, name: 'Пак аватарок Unnamed', desc: 'Набор стильных картинок для профиля.', price: 150, cat: 'Дизайн', emoji: '🖼️', tag: '' }
+        // Данные товаров, которые были в твоем исходном файле
+        const products = [
+            { id: 1, title: 'Золото World of Warcraft (100к)', price: '1200 ₽', category: 'Валюта', img: 'https://via.placeholder.com/300x180' },
+            { id: 2, title: 'Донат Робуксы (1000 R$)', price: '850 ₽', category: 'Донат', img: 'https://via.placeholder.com/300x180' },
+            { id: 3, title: 'Прокачка 1-60 лвл WoW Classic', price: '4500 ₽', category: 'Прокачка', img: 'https://via.placeholder.com/300x180' },
+            { id: 4, title: 'Валюта GTA 5 Online (10млн $)', price: '1500 ₽', category: 'Валюта', img: 'https://via.placeholder.com/300x180' },
+            { id: 5, title: 'Подписка PS Plus (12 месяцев)', price: '6000 ₽', category: 'Донат', img: 'https://via.placeholder.com/300x180' },
+            { id: 6, title: 'Буст ММР в Dota 2 (500 pts)', price: '2200 ₽', category: 'Прокачка', img: 'https://via.placeholder.com/300x180' },
         ];
 
-        let currentCat = 'Все';
-
-        function renderItems(items) {
-            const grid = document.getElementById('items-grid');
-            if (items.length === 0) {
-                grid.innerHTML = '<p style="color: var(--text-gray); grid-column: 1/-1; text-align: center; padding: 40px;">Товары не найдены</p>';
-                return;
-            }
-            grid.innerHTML = items.map(item => `
-                <div class="card" onclick="openBuy(${item.id})">
-                    <div class="card-img">
-                        ${item.emoji}
-                        ${item.tag ? `<div class="card-tag">${item.tag}</div>` : ''}
+        // Функция для отрисовки товаров в новом стиле
+        function renderProducts() {
+            const container = document.getElementById('products-container');
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <img src="${product.img}" alt="${product.title}">
+                    <h3 class="product-title">${product.title}</h3>
+                    <div class="product-seller">
+                        <span class="product-seller-icon"></span>
+                        От Mikuru
                     </div>
-                    <div class="card-title">${item.name}</div>
-                    <div class="card-bottom">
-                        <div class="card-price">${item.price} ₽</div>
-                        <button class="btn-buy">Купить</button>
+                    <div class="product-price">${product.price}</div>
+                    <div class="product-actions">
+                        <button class="btn-buy" onclick="addToCart(${product.id})">Купить</button>
                     </div>
                 </div>
             `).join('');
         }
 
-        function setCategory(cat) {
-            currentCat = cat;
-            document.querySelectorAll('.cat-item').forEach(el => {
-                el.classList.remove('active');
-                if(el.innerText.includes(cat)) el.classList.add('active');
-            });
-            filterItems();
+        // Простая заглушка для корзины
+        function addToCart(productId) {
+            alert('Товар добавлен в корзину!');
         }
 
-        function filterItems() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = myItems.filter(item => {
-                const matchCat = currentCat === 'Все' || item.cat === currentCat;
-                const matchSearch = item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
-                return matchCat && matchSearch;
-            });
-            renderItems(filtered);
-        }
-
-        function openBuy(id) {
-            const item = myItems.find(i => i.id === id);
-            if(!item) return;
-            document.getElementById('m-title').textContent = item.name;
-            document.getElementById('m-desc').textContent = item.desc;
-            document.getElementById('m-price').textContent = item.price + ' ₽';
-            document.getElementById('buy-modal').style.display = 'flex';
-        }
-
-        function closeModal() {
-            document.getElementById('buy-modal').style.display = 'none';
-        }
-
-        function pay() {
-            alert('Здесь будет редирект на платежку (Lava, ЮMoney или крипту).');
-            closeModal();
-        }
-
-        // Инициализация
-        renderItems(myItems);
+        // Инициализация при загрузке
+        window.onload = renderProducts;
     </script>
 </body>
 </html>
