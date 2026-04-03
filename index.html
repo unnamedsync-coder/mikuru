@@ -3,334 +3,528 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mikuru Store - Твой личный магазин игровых услуг</title>
+    <title>Unnamed | Биржа игровых ценностей</title>
     <style>
-        /* CSS переписан с нуля для профессионального вида */
-        :root {
-            --bg-body: #14151a; /* Тот самый темный */
-            --bg-panel: #1c1d24; /* Панели */
-            --accent: #ff4de3; /* Основной розовый */
-            --accent-hover: #f72585; /* Розовый потемнее */
-            --text-main: #ffffff;
-            --text-muted: #8b9bb4;
-            --border-color: #2a2c35;
-            --shadow: 0 4px 15px rgba(0,0,0,0.4);
-            --transition: all 0.3s ease;
-            --font-family: 'Montserrat', sans-serif;
-        }
-
+        /* Сброс и базовые настройки */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: var(--font-family);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            overflow-x: hidden;
+            background-color: #ffffff;
+            color: #333333;
+            font-size: 13px;
+            line-height: 1.4;
         }
 
-        /* Загрузка шрифта */
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap');
-
-        /* Шапка сайта */
-        header {
-            background-color: var(--bg-panel);
-            border-bottom: 1px solid var(--border-color);
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 800;
-            color: var(--accent);
-            text-transform: uppercase;
+        a {
             text-decoration: none;
-            letter-spacing: 1px;
+            color: #4371b1; /* Тот самый синий цвет ссылок FunPay */
         }
 
-        .search-bar {
-            flex: 0 1 400px;
-            position: relative;
+        a:hover {
+            color: #d14141; /* Красный при наведении */
+            text-decoration: underline;
         }
 
-        .search-bar input {
-            width: 100%;
-            padding: 10px 15px 10px 40px;
-            background-color: var(--bg-body);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            color: var(--text-main);
-            font-size: 14px;
-        }
-
-        .search-bar i {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-        }
-
-        .user-nav {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .user-nav a {
-            color: var(--text-main);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            transition: var(--transition);
-        }
-
-        .user-nav a:hover {
-            color: var(--accent);
-        }
-
-        .btn-cart {
-            background-color: var(--accent);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            font-weight: 700;
-            text-transform: uppercase;
-            font-size: 12px;
-            border: none;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .btn-cart:hover {
-            background-color: var(--accent-hover);
-        }
-
-        /* Главный контент */
-        main {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 30px;
-            padding: 30px;
-            max-width: 1600px;
-            margin: 0 auto;
-        }
-
-        /* Боковая панель категорий */
-        .sidebar {
-            background-color: var(--bg-panel);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            height: fit-content;
-        }
-
-        .sidebar h2 {
-            font-size: 16px;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            margin-bottom: 20px;
-            font-weight: 700;
-        }
-
-        .category-list {
+        ul {
             list-style: none;
         }
 
-        .category-item {
-            padding: 12px 15px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: var(--transition);
+        /* --- ХЕДЕР (Верхняя панель) --- */
+        .header {
+            border-bottom: 1px solid #e1e1e1;
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
             display: flex;
             align-items: center;
-            gap: 10px;
-            color: var(--text-main);
-            font-weight: 600;
-            font-size: 14px;
+            justify-content: space-between;
         }
 
-        .category-item:hover, .category-item.active {
-            background-color: rgba(255, 77, 227, 0.1);
-            color: var(--accent);
-        }
-
-        /* Сетка товаров */
-        .products-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .product-card {
-            background-color: var(--bg-panel);
-            border: 1px solid var(--border-color);
-            border-radius: 12px;
-            padding: 20px;
-            transition: var(--transition);
+        .logo-area {
             display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow: hidden;
+            align-items: center;
+            gap: 30px;
         }
 
-        .product-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--accent);
-            box-shadow: var(--shadow);
-        }
-
-        .product-card img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .product-title {
-            font-size: 16px;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
-
-        .product-seller {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            color: #222;
+            letter-spacing: -0.5px;
             display: flex;
             align-items: center;
             gap: 5px;
         }
 
-        .product-seller-icon {
-            width: 16px;
-            height: 16px;
-            background-color: var(--accent);
-            border-radius: 50%;
-            display: inline-block;
+        .logo-accent {
+            color: #005bff;
         }
 
-        .product-price {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-top: auto;
+        .search-form {
+            position: relative;
+            width: 350px;
         }
 
-        .product-actions {
-            margin-top: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+        .search-form input {
+            width: 100%;
+            padding: 8px 12px 8px 30px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
         }
 
-        .btn-buy {
-            background-color: transparent;
-            border: 2px solid var(--accent);
-            color: var(--accent);
-            padding: 8px 18px;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-            text-transform: uppercase;
+        .search-form input:focus {
+            border-color: #4371b1;
+        }
+
+        .search-form::before {
+            content: '🔍';
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
             font-size: 12px;
+            color: #999;
         }
 
-        .btn-buy:hover {
-            background-color: var(--accent);
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .nav-links a {
+            color: #666;
+        }
+        
+        .nav-links a:hover {
+            color: #333;
+            text-decoration: none;
+        }
+
+        .lang-currency {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            color: #666;
+            cursor: pointer;
+        }
+
+        /* --- ГЛАВНЫЙ КОНТЕНТ --- */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+        }
+
+        /* ЛЕВАЯ ЧАСТЬ: Каталог игр (Колонки) */
+        .catalog-section {
+            flex: 1;
+        }
+
+        .section-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #999;
+            font-weight: bold;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); /* 4 колонки как на скрине */
+            gap: 30px 20px;
+        }
+
+        .game-group {
+            margin-bottom: 10px;
+        }
+
+        .game-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .game-links {
+            display: flex;
+            flex-wrap: wrap;
+            row-gap: 4px;
+            column-gap: 5px;
+            line-height: 1.5;
+        }
+
+        .game-links li {
+            display: inline;
+        }
+
+        .game-links a::after {
+            content: ' ·';
+            color: #ccc;
+            text-decoration: none;
+            display: inline-block;
+            margin-left: 5px;
+        }
+
+        .game-links li:last-child a::after {
+            content: '';
+        }
+
+        /* Большой блок Roblox как на скрине */
+        .game-group.roblox {
+            grid-column: span 2; /* Занимает 2 колонки */
+        }
+
+
+        /* ПРАВАЯ ЧАСТЬ: Промо-баннер (Круг) */
+        .promo-section {
+            width: 450px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .promo-circle {
+            width: 450px;
+            height: 450px;
+            border-radius: 50%;
+            background-color: #f8f9fa;
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 20px 20px; /* Имитация тетради в клетку */
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 50px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+
+        .promo-text-center {
+            text-align: center;
+            transform: rotate(-3deg);
+        }
+
+        .promo-text-center h2 {
+            font-family: "Comic Sans MS", cursive, sans-serif;
+            font-size: 28px;
+            color: #1a4b8c;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .promo-text-center span {
+            color: #e63946;
+        }
+
+        /* Рисованные стрелки (имитация) */
+        .drawn-arrow {
+            position: absolute;
+            font-size: 40px;
+            color: #1a4b8c;
+            font-family: "Comic Sans MS", cursive;
+            opacity: 0.6;
+        }
+        .arr-1 { top: 15%; left: 20%; transform: rotate(-45deg); }
+        .arr-2 { bottom: 15%; right: 20%; transform: rotate(135deg); }
+        .arr-3 { top: 30%; right: 15%; color: #e63946; font-size: 30px; transform: rotate(20deg); }
+
+        /* Плавающие синие кнопки (как в FunPay) */
+        .floating-buttons {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        .float-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: #1a73e8;
             color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(26, 115, 232, 0.3);
+            transition: transform 0.2s;
         }
 
-        /* Адаптивность */
-        @media (max-width: 1024px) {
-            main {
-                grid-template-columns: 1fr;
-            }
-            .sidebar {
-                display: none;
-            }
+        .float-btn:hover {
+            transform: translateY(-5px);
+            color: white;
+            text-decoration: none;
         }
+
+        .float-btn.dark {
+            background-color: #111;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .float-btn i {
+            font-size: 24px;
+            margin-bottom: 5px;
+            font-style: normal;
+        }
+
+        /* Большой синий шар сверху слева */
+        .big-blue-circle {
+            position: absolute;
+            top: 20px;
+            left: -20px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #4371b1;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1.2;
+            padding: 15px;
+        }
+
     </style>
 </head>
 <body>
 
-    <header>
-        <a href="#" class="logo">Mikuru</a>
-        <div class="search-bar">
-            <i>🔍</i>
-            <input type="text" placeholder="Поиск услуг и товаров Микуру...">
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-area">
+                <a href="#" class="logo">
+                    UN<span class="logo-accent">NAMED</span>
+                </a>
+                <div class="search-form">
+                    <input type="text" placeholder="Поиск по 807 играм и услугам...">
+                </div>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#">Войти</a>
+                <a href="#">Зарегистрироваться</a>
+                <div class="lang-currency">
+                    <span>По-русски 🇷🇺 ▾</span>
+                    <span>Рубли ▾</span>
+                </div>
+            </div>
         </div>
-        <nav class="user-nav">
-            <a href="#">Магазин</a>
-            <a href="#">Услуги</a>
-            <button class="btn-cart">Корзина</button>
-        </nav>
     </header>
 
-    <main>
-        <aside class="sidebar">
-            <h2>Категории</h2>
-            <ul class="category-list">
-                <li class="category-item active"><i>🎮</i> Игровая валюта</li>
-                <li class="category-item"><i>🚀</i> Прокачка аккаунтов</li>
-                <li class="category-item"><i>💎</i> Донат услуги</li>
-                <li class="category-item"><i>📦</i> Цифровые товары</li>
-            </ul>
-        </aside>
-
-        <section class="products-container" id="products-container">
-            </section>
-    </main>
-
-    <script>
-        // Данные товаров, которые были в твоем исходном файле
-        const products = [
-            { id: 1, title: 'Золото World of Warcraft (100к)', price: '1200 ₽', category: 'Валюта', img: 'https://via.placeholder.com/300x180' },
-            { id: 2, title: 'Донат Робуксы (1000 R$)', price: '850 ₽', category: 'Донат', img: 'https://via.placeholder.com/300x180' },
-            { id: 3, title: 'Прокачка 1-60 лвл WoW Classic', price: '4500 ₽', category: 'Прокачка', img: 'https://via.placeholder.com/300x180' },
-            { id: 4, title: 'Валюта GTA 5 Online (10млн $)', price: '1500 ₽', category: 'Валюта', img: 'https://via.placeholder.com/300x180' },
-            { id: 5, title: 'Подписка PS Plus (12 месяцев)', price: '6000 ₽', category: 'Донат', img: 'https://via.placeholder.com/300x180' },
-            { id: 6, title: 'Буст ММР в Dota 2 (500 pts)', price: '2200 ₽', category: 'Прокачка', img: 'https://via.placeholder.com/300x180' },
-        ];
-
-        // Функция для отрисовки товаров в новом стиле
-        function renderProducts() {
-            const container = document.getElementById('products-container');
-            container.innerHTML = products.map(product => `
-                <div class="product-card">
-                    <img src="${product.img}" alt="${product.title}">
-                    <h3 class="product-title">${product.title}</h3>
-                    <div class="product-seller">
-                        <span class="product-seller-icon"></span>
-                        От Mikuru
-                    </div>
-                    <div class="product-price">${product.price}</div>
-                    <div class="product-actions">
-                        <button class="btn-buy" onclick="addToCart(${product.id})">Купить</button>
-                    </div>
+    <div class="main-container">
+        
+        <div class="catalog-section">
+            <div class="section-title">Ваши игры</div>
+            
+            <div class="games-grid">
+                
+                <div class="game-group">
+                    <a href="#" class="game-title">Discord</a>
+                    <ul class="game-links">
+                        <li><a href="#">Серверы</a></li>
+                        <li><a href="#">Украшения</a></li>
+                        <li><a href="#">Услуги</a></li>
+                        <li><a href="#">Nitro</a></li>
+                        <li><a href="#">Буст сервера</a></li>
+                    </ul>
                 </div>
-            `).join('');
-        }
 
-        // Простая заглушка для корзины
-        function addToCart(productId) {
-            alert('Товар добавлен в корзину!');
-        }
+                <div class="game-group">
+                    <a href="#" class="game-title">Dota 2</a>
+                    <ul class="game-links">
+                        <li><a href="#">Аккаунты</a></li>
+                        <li><a href="#">Привязки VHS</a></li>
+                        <li><a href="#">Предметы</a></li>
+                        <li><a href="#">Буст ММР</a></li>
+                        <li><a href="#">Калибровка</a></li>
+                        <li><a href="#">Отмыв ЛП</a></li>
+                        <li><a href="#">Обучение</a></li>
+                        <li><a href="#">Услуги Dota+</a></li>
+                        <li><a href="#">Прочее</a></li>
+                    </ul>
+                </div>
 
-        // Инициализация при загрузке
-        window.onload = renderProducts;
-    </script>
+                <div class="game-group">
+                    <a href="#" class="game-title">GTA 5 Online</a>
+                    <ul class="game-links">
+                        <li><a href="#">Деньги</a></li>
+                        <li><a href="#">Аккаунты</a></li>
+                        <li><a href="#">Ключи</a></li>
+                        <li><a href="#">Оффлайн активации</a></li>
+                        <li><a href="#">Услуги</a></li>
+                        <li><a href="#">GTA+</a></li>
+                        <li><a href="#">Game Pass</a></li>
+                        <li><a href="#">Twitch Drops</a></li>
+                        <li><a href="#">Прочее</a></li>
+                    </ul>
+                </div>
+
+                <div class="game-group">
+                    <a href="#" class="game-title">Telegram</a>
+                    <ul class="game-links">
+                        <li><a href="#">Каналы</a></li>
+                        <li><a href="#">Звезды</a></li>
+                        <li><a href="#">Подарки</a></li>
+                        <li><a href="#">Услуги</a></li>
+                        <li><a href="#">Premium</a></li>
+                        <li><a href="#">Игры</a></li>
+                        <li><a href="#">Юзернеймы</a></li>
+                        <li><a href="#">Стикеры</a></li>
+                        <li><a href="#">Прочее</a></li>
+                    </ul>
+                </div>
+
+                <div class="game-group roblox">
+                    <a href="#" class="game-title">Roblox</a>
+                    <ul class="game-links">
+                        <li><a href="#">Робуксы</a></li>
+                        <li><a href="#">Подарочные карты</a></li>
+                        <li><a href="#">Донат робуксов (паки)</a></li>
+                        <li><a href="#">Premium</a></li>
+                        <li><a href="#">Аккаунты</a></li>
+                        <li><a href="#">Скины</a></li>
+                        <li><a href="#">Limiteds</a></li>
+                        <li><a href="#">Prime Gaming</a></li>
+                        <li><a href="#">Studio</a></li>
+                        <li><a href="#">Twitch Drops</a></li>
+                        <li><a href="#">Прочее</a></li>
+                        <li><a href="#">99 Nights in the forest</a></li>
+                        <li><a href="#">Adopt Me</a></li>
+                        <li><a href="#">All Star Tower Defense X</a></li>
+                        <li><a href="#">Anime Adventures</a></li>
+                        <li><a href="#">Anime Crusaders</a></li>
+                        <li><a href="#">Anime Defenders</a></li>
+                        <li><a href="#">Anime Last Stand</a></li>
+                        <li><a href="#">Anime Reborn</a></li>
+                        <li><a href="#">Anime Vanguards</a></li>
+                        <li><a href="#">Arise Crossover</a></li>
+                        <li><a href="#">Arm Wrestle Simulator</a></li>
+                        <li><a href="#">ASTD</a></li>
+                        <li><a href="#">Attack on Titan Revolution</a></li>
+                        <li><a href="#">AUT</a></li>
+                        <li><a href="#">Basketball Zero</a></li>
+                        <li><a href="#">Bee Swarm Simulator</a></li>
+                        <li><a href="#">Bizarre Lineage</a></li>
+                        <li><a href="#">Blade Ball</a></li>
+                        <li><a href="#">Blox Fruits</a></li>
+                        <li><a href="#">Blue Lock Rivals</a></li>
+                        <li><a href="#">Bubble Gum Simulator Infinity</a></li>
+                        <li><a href="#">Counter Blox</a></li>
+                        <li><a href="#">Creatures of Sonaria</a></li>
+                        <li><a href="#">Criminality</a></li>
+                        <li><a href="#">Da Hood</a></li>
+                        <li><a href="#">Dead Rails</a></li>
+                        <li><a href="#">Death Ball</a></li>
+                        <li><a href="#">Deepwoken</a></li>
+                        <li><a href="#">Escape Tsunami for Brainrots</a></li>
+                        <li><a href="#">Fisch</a></li>
+                        <li><a href="#">Fish It</a></li>
+                        <li><a href="#">Five Nights TD</a></li>
+                        <li><a href="#">Forsaken</a></li>
+                        <li><a href="#">Garden Tower Defense</a></li>
+                        <li><a href="#">Ghoul Re</a></li>
+                        <li><a href="#">GPO</a></li>
+                        <li><a href="#">Grow a Garden</a></li>
+                        <li><a href="#">Ink Game</a></li>
+                        <li><a href="#">Jailbreak</a></li>
+                        <li><a href="#">Jujutsu Infinite</a></li>
+                        <li><a href="#">Jujutsu Shenanigans</a></li>
+                        <li><a href="#">King Legacy</a></li>
+                        <li><a href="#">MM2</a></li>
+                        <li><a href="#">My Singing Brainrot</a></li>
+                    </ul>
+                </div>
+
+                <div class="game-group">
+                    <a href="#" class="game-title">Steam</a>
+                    <ul class="game-links">
+                        <li><a href="#">Пополнение</a></li>
+                        <li><a href="#">Аккаунты с играми</a></li>
+                        <li><a href="#">Ключи</a></li>
+                        <li><a href="#">Подарки (Gifts)</a></li>
+                        <li><a href="#">Предметы</a></li>
+                        <li><a href="#">Услуги</a></li>
+                        <li><a href="#">Оффлайн активации</a></li>
+                        <li><a href="#">Смена региона</a></li>
+                    </ul>
+                </div>
+                
+                <div class="game-group">
+                    <a href="#" class="game-title">Разработка</a>
+                    <ul class="game-links">
+                        <li><a href="#">Telegram боты</a></li>
+                        <li><a href="#">Discord боты</a></li>
+                        <li><a href="#">Скрипты Python</a></li>
+                        <li><a href="#">Парсеры</a></li>
+                        <li><a href="#">Сайты под ключ</a></li>
+                        <li><a href="#">Копии сайтов</a></li>
+                        <li><a href="#">Базы данных</a></li>
+                        <li><a href="#">OSINT утилиты</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="promo-section">
+            <div class="big-blue-circle">Узнай о нас больше</div>
+            
+            <div class="promo-circle">
+                <div class="drawn-arrow arr-1">⇦</div>
+                <div class="drawn-arrow arr-2">⇨</div>
+                <div class="drawn-arrow arr-3">НАШ ТГ</div>
+                
+                <div class="promo-text-center">
+                    <h2>НАШ ТГ<br>(НЕФОРМАЛЬНЫЙ)<br>ПОДПИШИСЬ</h2>
+                </div>
+
+                <div class="floating-buttons">
+                    <a href="#" class="float-btn">
+                        <i>✈️</i>
+                        Новости<br>и мемы
+                    </a>
+                    <a href="#" class="float-btn" style="background-color: #2787F5;">
+                        <i>VK</i>
+                        42 803<br>отзыва
+                    </a>
+                    <a href="#" class="float-btn" style="background-color: #1877F2;">
+                        <i>f</i>
+                        0<br>претензий
+                    </a>
+                    <a href="#" class="float-btn dark">
+                        <i style="color: #ff9900;">UE</i>
+                        11 704<br>отзыва
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
 </body>
 </html>
