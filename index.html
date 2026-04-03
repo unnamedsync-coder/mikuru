@@ -1,1054 +1,387 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mikuru Market</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
-<style>
-:root {
-  --pink: #f472b6;
-  --pink-light: #fce7f3;
-  --pink-pale: #fdf2f8;
-  --pink-dark: #db2777;
-  --pink-deep: #9d174d;
-  --purple: #a855f7;
-  --purple-light: #f3e8ff;
-  --white: #ffffff;
-  --gray: #6b7280;
-  --gray-light: #f9fafb;
-  --text: #1f2937;
-  --text-light: #6b7280;
-  --border: #fce7f3;
-  --shadow: 0 4px 24px rgba(244,114,182,0.12);
-  --radius: 16px;
-  --radius-sm: 10px;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mikuru Elite | Digital Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0f1a;
+            --panel: rgba(23, 29, 45, 0.7);
+            --accent: #f472b6;
+            --accent-glow: rgba(244, 114, 182, 0.3);
+            --gold: #fbbf24;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --glass: blur(12px);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
 
-body {
-  font-family: 'Nunito', sans-serif;
-  background: #fff5fb;
-  color: var(--text);
-  min-height: 100vh;
-  background-image: radial-gradient(circle at 20% 10%, #fce7f3 0%, transparent 40%),
-                    radial-gradient(circle at 80% 80%, #f3e8ff 0%, transparent 40%);
-}
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(244, 114, 182, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+        }
 
-/* NAV */
-nav {
-  background: rgba(255,255,255,0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1.5px solid var(--border);
-  position: sticky; top: 0; z-index: 100;
-  padding: 0 24px;
-}
-.nav-inner {
-  max-width: 1100px; margin: 0 auto;
-  display: flex; align-items: center; gap: 12px;
-  height: 60px;
-}
-.logo {
-  font-family: 'Pacifico', cursive;
-  font-size: 26px;
-  background: linear-gradient(135deg, var(--pink-dark), var(--purple));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text;
-  display: flex; align-items: center; gap: 8px;
-  cursor: pointer;
-}
-.logo-avatar {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: linear-gradient(135deg, #fce7f3, #f3e8ff);
-  border: 2px solid var(--pink);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 20px; overflow: hidden;
-  flex-shrink: 0;
-}
-.logo-avatar svg { width: 36px; height: 36px; }
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
 
-.nav-links {
-  display: flex; gap: 4px; margin-left: 12px; flex: 1;
-}
-.nav-link {
-  padding: 6px 14px; border-radius: 20px;
-  font-size: 14px; font-weight: 600; cursor: pointer;
-  transition: all 0.2s; color: var(--gray);
-  border: none; background: none;
-}
-.nav-link:hover, .nav-link.active {
-  background: var(--pink-light); color: var(--pink-dark);
-}
-.nav-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+        /* Navigation */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 72px;
+            background: rgba(11, 15, 26, 0.8);
+            backdrop-filter: var(--glass);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+        }
 
-.btn {
-  padding: 8px 18px; border-radius: 20px; font-size: 14px; font-weight: 700;
-  cursor: pointer; border: none; transition: all 0.2s; font-family: 'Nunito', sans-serif;
-}
-.btn-outline {
-  background: transparent; border: 2px solid var(--pink);
-  color: var(--pink-dark);
-}
-.btn-outline:hover { background: var(--pink-light); }
-.btn-primary {
-  background: linear-gradient(135deg, var(--pink), var(--purple));
-  color: white; box-shadow: 0 2px 12px rgba(244,114,182,0.35);
-}
-.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 18px rgba(244,114,182,0.5); }
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+            margin-right: 50px;
+        }
 
-.user-pill {
-  display: flex; align-items: center; gap: 8px;
-  padding: 4px 12px 4px 4px;
-  background: var(--pink-light); border-radius: 20px;
-  cursor: pointer; transition: all 0.2s;
-  border: 1.5px solid var(--border);
-}
-.user-pill:hover { background: #fbcfe8; }
-.user-pill-avatar {
-  width: 28px; height: 28px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink), var(--purple));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 12px; color: white; font-weight: 700;
-}
-.user-pill-name { font-size: 13px; font-weight: 700; color: var(--pink-dark); }
-.owner-badge {
-  font-size: 9px; background: linear-gradient(135deg, var(--pink-dark), var(--purple));
-  color: white; border-radius: 6px; padding: 1px 5px; font-weight: 800;
-}
+        .nav-links { display: flex; gap: 30px; flex: 1; }
+        .nav-link {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--accent); }
 
-/* PAGES */
-.page { display: none; }
-.page.active { display: block; }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
 
-/* HERO */
-.hero {
-  max-width: 1100px; margin: 0 auto; padding: 60px 24px 40px;
-  text-align: center;
-}
-.hero h1 {
-  font-family: 'Pacifico', cursive; font-size: 52px;
-  background: linear-gradient(135deg, var(--pink-dark), var(--purple));
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  background-clip: text; margin-bottom: 14px; line-height: 1.2;
-}
-.hero p { font-size: 17px; color: var(--text-light); max-width: 480px; margin: 0 auto 28px; }
-.hero-search {
-  display: flex; max-width: 440px; margin: 0 auto 20px;
-  background: white; border-radius: 30px;
-  border: 2px solid var(--pink); overflow: hidden;
-  box-shadow: var(--shadow);
-}
-.hero-search input {
-  flex: 1; padding: 12px 18px; border: none; outline: none;
-  font-size: 14px; font-family: 'Nunito', sans-serif;
-  background: transparent; color: var(--text);
-}
-.hero-search button {
-  padding: 0 20px; background: linear-gradient(135deg, var(--pink), var(--purple));
-  border: none; color: white; font-size: 16px; cursor: pointer;
-}
-.hero-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-.hero-tag {
-  padding: 5px 14px; background: white; border: 1.5px solid var(--border);
-  border-radius: 20px; font-size: 12px; font-weight: 700; color: var(--pink-dark);
-  cursor: pointer; transition: all 0.2s;
-}
-.hero-tag:hover { background: var(--pink-light); border-color: var(--pink); }
+        /* Dashboard Stat */
+        .balance-chip {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--gold);
+        }
 
-/* CATEGORIES */
-.section { max-width: 1100px; margin: 0 auto; padding: 0 24px 40px; }
-.section-title {
-  font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 16px;
-  display: flex; align-items: center; gap: 8px;
-}
-.section-title span { font-size: 20px; }
+        /* Layout */
+        .container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            padding: 30px;
+            gap: 40px;
+        }
 
-.cats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
-.cat {
-  padding: 10px 18px; background: white;
-  border: 2px solid var(--border); border-radius: var(--radius-sm);
-  font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s;
-  display: flex; align-items: center; gap: 6px;
-}
-.cat:hover, .cat.active {
-  border-color: var(--pink); background: var(--pink-light); color: var(--pink-dark);
-}
+        /* Sidebar */
+        .sidebar-section { margin-bottom: 40px; }
+        .sidebar-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
 
-/* GRID */
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
-}
-.card {
-  background: white; border-radius: var(--radius);
-  border: 1.5px solid var(--border);
-  overflow: hidden; cursor: pointer;
-  transition: all 0.22s; box-shadow: 0 2px 12px rgba(244,114,182,0.07);
-}
-.card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(244,114,182,0.18); border-color: var(--pink); }
-.card-img {
-  height: 160px; background: var(--pink-pale);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 56px; position: relative; overflow: hidden;
-}
-.card-img-bg {
-  position: absolute; inset: 0;
-  background: linear-gradient(135deg, var(--pink-pale), var(--purple-light));
-}
-.card-img-emoji { position: relative; z-index: 1; }
-.card-body { padding: 12px 14px; }
-.card-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--text); line-height: 1.3; }
-.card-seller { font-size: 11px; color: var(--text-light); margin-bottom: 8px; }
-.card-footer { display: flex; align-items: center; justify-content: space-between; }
-.card-price { font-size: 17px; font-weight: 800; color: var(--pink-dark); }
-.card-buy {
-  padding: 5px 12px; background: linear-gradient(135deg, var(--pink), var(--purple));
-  color: white; border: none; border-radius: 12px;
-  font-size: 12px; font-weight: 700; cursor: pointer;
-  font-family: 'Nunito', sans-serif; transition: all 0.2s;
-}
-.card-buy:hover { transform: scale(1.05); }
-.card-badge {
-  position: absolute; top: 8px; right: 8px; z-index: 2;
-  padding: 3px 8px; border-radius: 8px; font-size: 10px; font-weight: 800;
-}
-.badge-new { background: #10b981; color: white; }
-.badge-hot { background: #f59e0b; color: white; }
-.badge-sale { background: var(--pink-dark); color: white; }
+        .cat-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-dim);
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
 
-/* MODAL */
-.modal-overlay {
-  display: none; position: fixed; inset: 0; z-index: 200;
-  background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
-  align-items: center; justify-content: center; padding: 20px;
-}
-.modal-overlay.open { display: flex; }
-.modal {
-  background: white; border-radius: 24px; max-width: 500px; width: 100%;
-  padding: 28px; max-height: 90vh; overflow-y: auto;
-  box-shadow: 0 20px 60px rgba(244,114,182,0.25);
-  animation: slideUp 0.25s ease;
-}
-@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
-.modal-title { font-size: 20px; font-weight: 800; }
-.modal-close {
-  width: 32px; height: 32px; border-radius: 50%; background: var(--pink-light);
-  border: none; cursor: pointer; font-size: 16px; display: flex;
-  align-items: center; justify-content: center; color: var(--pink-dark);
-}
-.modal-close:hover { background: #fbcfe8; }
-.field { margin-bottom: 16px; }
-.field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text-light); }
-.field input, .field select, .field textarea {
-  width: 100%; padding: 10px 14px; border: 2px solid var(--border);
-  border-radius: var(--radius-sm); font-size: 14px; font-family: 'Nunito', sans-serif;
-  outline: none; transition: border 0.2s; color: var(--text);
-  background: white;
-}
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--pink); }
-.field textarea { resize: vertical; min-height: 80px; }
-.btn-full { width: 100%; padding: 12px; font-size: 15px; }
+        .cat-item:hover, .cat-item.active {
+            background: rgba(244, 114, 182, 0.1);
+            color: var(--accent);
+        }
 
-/* PROFILE */
-.profile-header {
-  background: linear-gradient(135deg, var(--pink-light), var(--purple-light));
-  border-radius: 20px; padding: 28px; margin-bottom: 24px;
-  display: flex; align-items: center; gap: 20px; border: 1.5px solid var(--border);
-}
-.profile-avatar {
-  width: 80px; height: 80px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--pink), var(--purple));
-  display: flex; align-items: center; justify-content: center;
-  font-size: 36px; border: 3px solid white; box-shadow: 0 4px 16px rgba(244,114,182,0.3);
-  overflow: hidden; flex-shrink: 0;
-}
-.profile-avatar svg { width: 80px; height: 80px; }
-.profile-info h2 { font-size: 22px; font-weight: 800; }
-.profile-info p { font-size: 13px; color: var(--text-light); margin-top: 2px; }
-.profile-badges { display: flex; gap: 6px; margin-top: 8px; }
-.profile-badge {
-  padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 800;
-}
-.badge-owner { background: linear-gradient(135deg, var(--pink-dark), var(--purple)); color: white; }
-.badge-verified { background: #10b981; color: white; }
+        /* Cards Grid */
+        .hero-banner {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 50px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
 
-.profile-stats {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;
-}
-.stat-card {
-  background: white; border-radius: var(--radius-sm); padding: 16px;
-  border: 1.5px solid var(--border); text-align: center;
-}
-.stat-num { font-size: 24px; font-weight: 800; color: var(--pink-dark); }
-.stat-label { font-size: 12px; color: var(--text-light); margin-top: 2px; font-weight: 600; }
+        .hero-banner h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
 
-.balance-card {
-  background: linear-gradient(135deg, var(--pink-dark), var(--purple));
-  border-radius: var(--radius); padding: 24px; color: white; margin-bottom: 24px;
-  position: relative; overflow: hidden;
-}
-.balance-card::before {
-  content: ''; position: absolute; top: -30px; right: -30px;
-  width: 120px; height: 120px; border-radius: 50%;
-  background: rgba(255,255,255,0.1);
-}
-.balance-card::after {
-  content: ''; position: absolute; bottom: -40px; left: 20px;
-  width: 80px; height: 80px; border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-}
-.balance-label { font-size: 13px; opacity: 0.85; margin-bottom: 8px; font-weight: 600; }
-.balance-amount { font-size: 36px; font-weight: 800; position: relative; z-index: 1; }
-.balance-actions { display: flex; gap: 10px; margin-top: 16px; position: relative; z-index: 1; }
-.btn-white {
-  padding: 8px 18px; background: rgba(255,255,255,0.2);
-  border: 1.5px solid rgba(255,255,255,0.4);
-  color: white; border-radius: 16px; font-size: 13px; font-weight: 700;
-  cursor: pointer; font-family: 'Nunito', sans-serif; transition: all 0.2s;
-}
-.btn-white:hover { background: rgba(255,255,255,0.3); }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
 
-/* ORDERS */
-.order-item {
-  background: white; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
-  padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
-}
-.order-emoji { font-size: 32px; }
-.order-info { flex: 1; }
-.order-name { font-size: 14px; font-weight: 700; }
-.order-date { font-size: 12px; color: var(--text-light); margin-top: 2px; }
-.order-right { text-align: right; }
-.order-price { font-size: 16px; font-weight: 800; color: var(--pink-dark); }
-.order-status {
-  font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-top: 4px;
-  display: inline-block;
-}
-.status-done { background: #d1fae5; color: #065f46; }
-.status-pending { background: #fef3c7; color: #92400e; }
+        .card {
+            background: var(--panel);
+            backdrop-filter: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+        }
 
-/* ADMIN */
-.admin-panel {
-  background: linear-gradient(135deg, #1f2937, #111827);
-  border-radius: 20px; padding: 24px; color: white; margin-bottom: 24px;
-}
-.admin-panel h3 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
-.admin-panel p { font-size: 13px; opacity: 0.7; margin-bottom: 20px; }
-.admin-stats {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
-}
-.admin-stat {
-  background: rgba(255,255,255,0.08); border-radius: 10px; padding: 12px;
-  text-align: center;
-}
-.admin-stat-num { font-size: 22px; font-weight: 800; color: var(--pink); }
-.admin-stat-label { font-size: 11px; opacity: 0.7; margin-top: 2px; }
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
 
-.listing-manage {
-  background: white; border: 1.5px solid var(--border); border-radius: var(--radius-sm);
-  padding: 14px 16px; margin-bottom: 10px; display: flex; align-items: center; gap: 14px;
-}
-.listing-manage-info { flex: 1; }
-.listing-manage-name { font-size: 14px; font-weight: 700; }
-.listing-manage-meta { font-size: 12px; color: var(--text-light); margin-top: 2px; }
-.listing-manage-actions { display: flex; gap: 8px; }
-.btn-small {
-  padding: 5px 12px; border-radius: 10px; font-size: 12px; font-weight: 700;
-  cursor: pointer; font-family: 'Nunito', sans-serif; border: none; transition: all 0.2s;
-}
-.btn-edit { background: var(--pink-light); color: var(--pink-dark); }
-.btn-delete { background: #fee2e2; color: #991b1b; }
-.btn-edit:hover { background: #fbcfe8; }
-.btn-delete:hover { background: #fecaca; }
+        .card-img {
+            height: 220px;
+            background: #161b2c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+        }
 
-/* TOAST */
-.toast {
-  position: fixed; bottom: 24px; right: 24px; z-index: 500;
-  background: var(--text); color: white; padding: 12px 20px;
-  border-radius: 14px; font-size: 14px; font-weight: 600;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
-  transform: translateY(80px); opacity: 0; transition: all 0.3s;
-  display: flex; align-items: center; gap: 8px;
-}
-.toast.show { transform: translateY(0); opacity: 1; }
-.toast.success { background: #065f46; }
-.toast.pink { background: var(--pink-dark); }
+        .card-content { padding: 20px; }
+        .card-tag {
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 8px;
+            display: block;
+        }
 
-/* UPLOAD ZONE */
-.upload-zone {
-  border: 2px dashed var(--pink); border-radius: var(--radius-sm);
-  padding: 28px; text-align: center; cursor: pointer;
-  background: var(--pink-pale); transition: all 0.2s; margin-bottom: 16px;
-}
-.upload-zone:hover { background: var(--pink-light); }
-.upload-zone p { font-size: 13px; color: var(--text-light); margin-top: 8px; }
-.upload-zone .icon { font-size: 32px; }
+        .card-title {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
 
-/* USERS TABLE (admin) */
-.users-table { width: 100%; border-collapse: collapse; }
-.users-table th {
-  text-align: left; padding: 10px 12px; font-size: 12px; font-weight: 800;
-  color: var(--text-light); border-bottom: 2px solid var(--border); text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-.users-table td {
-  padding: 10px 12px; font-size: 13px; border-bottom: 1px solid var(--border);
-}
-.users-table tr:hover td { background: var(--pink-pale); }
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
 
-.empty-state { text-align: center; padding: 40px; color: var(--text-light); }
-.empty-state .e-icon { font-size: 48px; margin-bottom: 12px; }
-.empty-state p { font-size: 14px; }
+        .price { font-weight: 800; font-size: 18px; color: #fff; }
 
-/* MOBILE */
-@media (max-width: 640px) {
-  .nav-links { display: none; }
-  .hero h1 { font-size: 36px; }
-  .admin-stats { grid-template-columns: repeat(2, 1fr); }
-  .profile-stats { grid-template-columns: repeat(2, 1fr); }
-}
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Inter', sans-serif;
+        }
 
-/* TABS */
-.tabs { display: flex; gap: 4px; margin-bottom: 20px; background: var(--pink-pale); padding: 4px; border-radius: 14px; }
-.tab {
-  flex: 1; padding: 9px; border-radius: 10px; text-align: center;
-  font-size: 13px; font-weight: 700; cursor: pointer; border: none;
-  background: none; color: var(--text-light); transition: all 0.2s;
-  font-family: 'Nunito', sans-serif;
-}
-.tab.active { background: white; color: var(--pink-dark); box-shadow: 0 2px 8px rgba(244,114,182,0.15); }
-</style>
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: #fff;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: #fff;
+        }
+
+        .btn-outline:hover { background: var(--border); }
+
+        /* Modal Customization */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: #161b2c;
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 12px;
+            color: #fff;
+            margin-bottom: 20px;
+            outline: none;
+        }
+
+        input:focus { border-color: var(--accent); }
+
+        @media (max-width: 1024px) {
+            .container { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+        }
+    </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-inner">
-    <div class="logo" onclick="showPage('home')">
-      <div class="logo-avatar"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="40" cy="40" r="40" fill="#fce7f3"/>
-        <ellipse cx="40" cy="52" rx="18" ry="12" fill="#f9a8d4"/>
-        <circle cx="40" cy="33" r="13" fill="#fecdd3"/>
-        <ellipse cx="34" cy="30" rx="4" ry="5" fill="white"/>
-        <ellipse cx="46" cy="30" rx="4" ry="5" fill="white"/>
-        <circle cx="34" cy="31" r="2.5" fill="#db2777"/>
-        <circle cx="46" cy="31" r="2.5" fill="#db2777"/>
-        <circle cx="35" cy="30.5" r="1" fill="white"/>
-        <circle cx="47" cy="30.5" r="1" fill="white"/>
-        <path d="M36 39 Q40 42 44 39" stroke="#db2777" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="29" cy="35" rx="5" ry="3" fill="#fda4af" opacity="0.6"/>
-        <ellipse cx="51" cy="35" rx="5" ry="3" fill="#fda4af" opacity="0.6"/>
-        <path d="M28 22 Q32 16 40 18 Q48 16 52 22" stroke="#c026d3" stroke-width="2" fill="none" stroke-linecap="round"/>
-        <path d="M30 21 Q28 14 24 18" stroke="#c026d3" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <path d="M50 21 Q52 14 56 18" stroke="#c026d3" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-      </svg></div>
-      Mikuru
-    </div>
-    <div class="nav-links">
-      <button class="nav-link active" onclick="showPage('home');setActive(this)">Магазин</button>
-      <button class="nav-link" onclick="showPage('profile');setActive(this)">Профиль</button>
-      <button class="nav-link" onclick="showPage('orders');setActive(this)">Покупки</button>
-      <button class="nav-link admin-nav-link" onclick="showPage('admin');setActive(this)" style="display:none">Админ</button>
-    </div>
-    <div class="nav-right" id="nav-right">
-      <button class="btn btn-outline" onclick="openModal('login-modal')">Войти</button>
-      <button class="btn btn-primary" onclick="openModal('register-modal')">Регистрация</button>
-    </div>
-  </div>
-</nav>
-
-<!-- HOME PAGE -->
-<div id="page-home" class="page active">
-  <div class="hero">
-    <h1>✨ Mikuru Market</h1>
-    <p>Твой уютный магазин — находи и продавай всё что угодно!</p>
-    <div class="hero-search">
-      <input type="text" id="search-input" placeholder="Искать товары..." oninput="filterItems()">
-      <button>🔍</button>
-    </div>
-    <div class="hero-tags">
-      <span class="hero-tag" onclick="setFilter('Все')">Все</span>
-      <span class="hero-tag" onclick="setFilter('Аниме')">🌸 Аниме</span>
-      <span class="hero-tag" onclick="setFilter('Игры')">🎮 Игры</span>
-      <span class="hero-tag" onclick="setFilter('Арт')">🎨 Арт</span>
-      <span class="hero-tag" onclick="setFilter('Коллекции')">💎 Коллекции</span>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title"><span>🛍️</span> Товары</div>
-    <div class="grid" id="items-grid"></div>
-    <div id="empty-search" class="empty-state" style="display:none">
-      <div class="e-icon">🌸</div>
-      <p>Товары не найдены. Попробуй другой запрос!</p>
-    </div>
-  </div>
-</div>
-
-<!-- PROFILE PAGE -->
-<div id="page-profile" class="page">
-  <div class="section" style="padding-top:32px">
-    <div id="profile-content">
-      <div class="empty-state">
-        <div class="e-icon">🌸</div>
-        <p>Войди в аккаунт, чтобы увидеть профиль</p>
-        <button class="btn btn-primary" style="margin-top:16px" onclick="openModal('login-modal')">Войти</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ORDERS PAGE -->
-<div id="page-orders" class="page">
-  <div class="section" style="padding-top:32px">
-    <div class="section-title"><span>📦</span> Мои покупки</div>
-    <div id="orders-content">
-      <div class="empty-state">
-        <div class="e-icon">🛍️</div>
-        <p>Войди, чтобы увидеть покупки</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ADMIN PAGE -->
-<div id="page-admin" class="page">
-  <div class="section" style="padding-top:32px">
-    <div class="section-title"><span>⚙️</span> Панель владельца</div>
-    <div id="admin-content"></div>
-  </div>
-</div>
-
-<!-- MODALS -->
-<!-- Login -->
-<div class="modal-overlay" id="login-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <span class="modal-title">🌸 Вход</span>
-      <button class="modal-close" onclick="closeModal('login-modal')">✕</button>
-    </div>
-    <div class="field"><label>Имя пользователя</label><input type="text" id="login-user" placeholder="твой ник"></div>
-    <div class="field"><label>Пароль</label><input type="password" id="login-pass" placeholder="••••••••"></div>
-    <button class="btn btn-primary btn-full" onclick="doLogin()">Войти</button>
-    <p style="text-align:center;margin-top:14px;font-size:13px;color:var(--text-light)">
-      Нет аккаунта? <a href="#" onclick="closeModal('login-modal');openModal('register-modal')" style="color:var(--pink-dark);font-weight:700">Зарегистрироваться</a>
-    </p>
-  </div>
-</div>
-
-<!-- Register -->
-<div class="modal-overlay" id="register-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <span class="modal-title">✨ Регистрация</span>
-      <button class="modal-close" onclick="closeModal('register-modal')">✕</button>
-    </div>
-    <div class="field"><label>Имя пользователя</label><input type="text" id="reg-user" placeholder="придумай ник"></div>
-    <div class="field"><label>Email</label><input type="email" id="reg-email" placeholder="email@example.com"></div>
-    <div class="field"><label>Пароль</label><input type="password" id="reg-pass" placeholder="••••••••"></div>
-    <button class="btn btn-primary btn-full" onclick="doRegister()">Создать аккаунт</button>
-  </div>
-</div>
-
-<!-- Add Item -->
-<div class="modal-overlay" id="add-item-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <span class="modal-title">➕ Новый товар</span>
-      <button class="modal-close" onclick="closeModal('add-item-modal')">✕</button>
-    </div>
-    <div class="upload-zone" onclick="document.getElementById('file-upload').click()">
-      <div class="icon">📸</div>
-      <p>Нажми чтобы выбрать фото товара</p>
-      <input type="file" id="file-upload" accept="image/*" style="display:none" onchange="previewImage(this)">
-    </div>
-    <div id="img-preview" style="display:none;margin-bottom:14px">
-      <img id="preview-img" style="width:100%;border-radius:10px;max-height:180px;object-fit:cover">
-    </div>
-    <div class="field"><label>Название товара</label><input type="text" id="item-name" placeholder="Что продаёшь?"></div>
-    <div class="field"><label>Описание</label><textarea id="item-desc" placeholder="Расскажи подробнее..."></textarea></div>
-    <div class="field"><label>Категория</label>
-      <select id="item-cat">
-        <option>Аниме</option><option>Игры</option><option>Арт</option>
-        <option>Коллекции</option><option>Разное</option>
-      </select>
-    </div>
-    <div class="field"><label>Цена (₽)</label><input type="number" id="item-price" placeholder="0"></div>
-    <button class="btn btn-primary btn-full" onclick="addItem()">Опубликовать 🌸</button>
-  </div>
-</div>
-
-<!-- Buy Modal -->
-<div class="modal-overlay" id="buy-modal">
-  <div class="modal">
-    <div class="modal-header">
-      <span class="modal-title" id="buy-title">Купить товар</span>
-      <button class="modal-close" onclick="closeModal('buy-modal')">✕</button>
-    </div>
-    <div id="buy-body"></div>
-  </div>
-</div>
-
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
-
-<script>
-// ====== DATA ======
-let state = {
-  currentUser: null,
-  users: {
-    pozzi: { username: 'pozzi', password: 'owner123', email: 'owner@mikuru.shop', balance: 25000, isOwner: true, joined: '2024-01-01' }
-  },
-  items: [
-    { id: 1, name: 'Фигурка Rem Re:Zero', desc: 'Оригинальная фигурка 24см, в упаковке', price: 3500, cat: 'Аниме', emoji: '🎎', seller: 'pozzi', badge: 'hot', img: null, date: '2025-12-01' },
-    { id: 2, name: 'Стикеры Genshin Impact', desc: 'Набор 50 стикеров с персонажами', price: 450, cat: 'Игры', emoji: '🎮', seller: 'pozzi', badge: 'new', img: null, date: '2025-12-10' },
-    { id: 3, name: 'Арт-принт Demon Slayer', desc: 'Постер А3, глянцевая бумага', price: 850, cat: 'Арт', emoji: '🖼️', seller: 'pozzi', badge: null, img: null, date: '2025-11-20' },
-    { id: 4, name: 'Коллекция карточек Pokémon', desc: '20 редких карточек, мята', price: 5000, cat: 'Коллекции', emoji: '💎', seller: 'pozzi', badge: 'sale', img: null, date: '2025-12-05' },
-    { id: 5, name: 'Чехол Hololive iPhone', desc: 'Силиконовый чехол с принтом', price: 650, cat: 'Аниме', emoji: '📱', seller: 'pozzi', badge: null, img: null, date: '2025-11-15' },
-    { id: 6, name: 'Плюшевый Pikachu 30см', desc: 'Мягкая игрушка, новая', price: 1200, cat: 'Коллекции', emoji: '🧸', seller: 'pozzi', badge: 'new', img: null, date: '2025-12-15' },
-  ],
-  orders: {},
-  nextId: 7,
-  currentFilter: 'Все',
-  buyingItem: null,
-};
-
-// Load from localStorage
-function loadState() {
-  try {
-    const s = localStorage.getItem('mikuru_state');
-    if (s) {
-      const loaded = JSON.parse(s);
-      if (loaded.users) state.users = { ...state.users, ...loaded.users };
-      if (loaded.items && loaded.items.length) state.items = loaded.items;
-      if (loaded.orders) state.orders = loaded.orders;
-      if (loaded.nextId) state.nextId = loaded.nextId;
-      if (loaded.currentUser) {
-        state.currentUser = loaded.currentUser;
-        updateNavForUser();
-      }
-    }
-  } catch(e) {}
-}
-function saveState() {
-  try {
-    localStorage.setItem('mikuru_state', JSON.stringify({
-      users: state.users, items: state.items, orders: state.orders,
-      nextId: state.nextId, currentUser: state.currentUser
-    }));
-  } catch(e) {}
-}
-
-// ====== NAV ======
-function showPage(page) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-' + page).classList.add('active');
-  if (page === 'profile') renderProfile();
-  if (page === 'orders') renderOrders();
-  if (page === 'admin') renderAdmin();
-}
-function setActive(el) {
-  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
-  el.classList.add('active');
-}
-
-function updateNavForUser() {
-  const u = state.currentUser ? state.users[state.currentUser] : null;
-  const nr = document.getElementById('nav-right');
-  const adminLink = document.querySelector('.admin-nav-link');
-  if (u) {
-    nr.innerHTML = `<div class="user-pill" onclick="showPage('profile');document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'))">
-      <div class="user-pill-avatar">${u.username[0].toUpperCase()}</div>
-      <span class="user-pill-name">${u.username}</span>
-      ${u.isOwner ? '<span class="owner-badge">OWNER</span>' : ''}
-    </div>
-    <button class="btn btn-outline" onclick="doLogout()">Выйти</button>`;
-    if (adminLink) adminLink.style.display = u.isOwner ? '' : 'none';
-  } else {
-    nr.innerHTML = `<button class="btn btn-outline" onclick="openModal('login-modal')">Войти</button>
-      <button class="btn btn-primary" onclick="openModal('register-modal')">Регистрация</button>`;
-    if (adminLink) adminLink.style.display = 'none';
-  }
-}
-
-// ====== AUTH ======
-function doLogin() {
-  const user = document.getElementById('login-user').value.trim().toLowerCase();
-  const pass = document.getElementById('login-pass').value;
-  if (!user || !pass) { showToast('Заполни все поля!'); return; }
-  const u = state.users[user];
-  if (!u || u.password !== pass) { showToast('Неверный логин или пароль!'); return; }
-  state.currentUser = user;
-  saveState(); updateNavForUser(); closeModal('login-modal');
-  showToast('Добро пожаловать, ' + u.username + '! 🌸', 'success');
-}
-function doRegister() {
-  const user = document.getElementById('reg-user').value.trim().toLowerCase();
-  const email = document.getElementById('reg-email').value.trim();
-  const pass = document.getElementById('reg-pass').value;
-  if (!user || !email || !pass) { showToast('Заполни все поля!'); return; }
-  if (state.users[user]) { showToast('Такой пользователь уже есть!'); return; }
-  if (user.length < 3) { showToast('Ник минимум 3 символа!'); return; }
-  state.users[user] = { username: user, password: pass, email, balance: 0, isOwner: false, joined: new Date().toISOString().split('T')[0] };
-  state.currentUser = user;
-  state.orders[user] = [];
-  saveState(); updateNavForUser(); closeModal('register-modal');
-  showToast('Аккаунт создан! Привет, ' + user + '! ✨', 'success');
-}
-function doLogout() {
-  state.currentUser = null; saveState(); updateNavForUser();
-  showPage('home'); renderItems();
-  showToast('До свидания! 🌸');
-}
-
-// ====== ITEMS ======
-function renderItems(filter) {
-  const q = document.getElementById('search-input')?.value?.toLowerCase() || '';
-  const cat = filter || state.currentFilter;
-  let items = state.items.filter(i => {
-    const matchCat = cat === 'Все' || i.cat === cat;
-    const matchQ = !q || i.name.toLowerCase().includes(q) || i.desc.toLowerCase().includes(q);
-    return matchCat && matchQ;
-  });
-  const grid = document.getElementById('items-grid');
-  const empty = document.getElementById('empty-search');
-  if (!items.length) { grid.innerHTML = ''; empty.style.display = ''; return; }
-  empty.style.display = 'none';
-  grid.innerHTML = items.map(item => `
-    <div class="card" onclick="openBuy(${item.id})">
-      <div class="card-img">
-        <div class="card-img-bg"></div>
-        ${item.img ? `<img src="${item.img}" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0">` : ''}
-        <span class="card-img-emoji">${item.emoji}</span>
-        ${item.badge ? `<span class="card-badge badge-${item.badge}">${item.badge === 'hot' ? '🔥 Хит' : item.badge === 'new' ? '✨ Новинка' : '💸 Скидка'}</span>` : ''}
-      </div>
-      <div class="card-body">
-        <div class="card-name">${item.name}</div>
-        <div class="card-seller">от @${item.seller}</div>
-        <div class="card-footer">
-          <span class="card-price">${item.price.toLocaleString('ru')} ₽</span>
-          <button class="card-buy" onclick="event.stopPropagation();openBuy(${item.id})">Купить</button>
+    <nav class="nav">
+        <div class="logo" onclick="location.reload()">Mikuru.Elite</div>
+        <div class="nav-links">
+            <div class="nav-link active">Marketplace</div>
+            <div class="nav-link">Collections</div>
+            <div class="nav-link">Activity</div>
         </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function filterItems() { renderItems(); }
-function setFilter(cat) {
-  state.currentFilter = cat; renderItems();
-}
-
-function openBuy(id) {
-  const item = state.items.find(i => i.id === id);
-  if (!item) return;
-  state.buyingItem = id;
-  document.getElementById('buy-title').textContent = item.name;
-  const u = state.currentUser ? state.users[state.currentUser] : null;
-  document.getElementById('buy-body').innerHTML = `
-    <div style="background:var(--pink-pale);border-radius:12px;padding:16px;margin-bottom:16px;display:flex;align-items:center;gap:14px">
-      <span style="font-size:48px">${item.emoji}</span>
-      <div>
-        <div style="font-weight:800;font-size:15px">${item.name}</div>
-        <div style="font-size:13px;color:var(--text-light);margin-top:4px">${item.desc}</div>
-        <div style="font-size:13px;color:var(--text-light);margin-top:4px">Продавец: @${item.seller} • Категория: ${item.cat}</div>
-      </div>
-    </div>
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);margin-bottom:16px">
-      <span style="font-size:14px;color:var(--text-light);font-weight:700">Цена</span>
-      <span style="font-size:22px;font-weight:800;color:var(--pink-dark)">${item.price.toLocaleString('ru')} ₽</span>
-    </div>
-    ${u ? `
-      <div style="font-size:13px;color:var(--text-light);margin-bottom:12px">Твой баланс: <b style="color:var(--pink-dark)">${u.balance.toLocaleString('ru')} ₽</b></div>
-      <button class="btn btn-primary btn-full" onclick="confirmBuy(${item.id})">Подтвердить покупку 🛍️</button>
-    ` : `
-      <p style="text-align:center;font-size:14px;color:var(--text-light);margin-bottom:12px">Войди, чтобы купить</p>
-      <button class="btn btn-primary btn-full" onclick="closeModal('buy-modal');openModal('login-modal')">Войти</button>
-    `}
-  `;
-  openModal('buy-modal');
-}
-
-function confirmBuy(id) {
-  const u = state.users[state.currentUser];
-  const item = state.items.find(i => i.id === id);
-  if (!u || !item) return;
-  if (u.balance < item.price) { showToast('Недостаточно средств на балансе!'); return; }
-  u.balance -= item.price;
-  if (!state.orders[state.currentUser]) state.orders[state.currentUser] = [];
-  state.orders[state.currentUser].push({
-    itemId: id, name: item.name, price: item.price, emoji: item.emoji,
-    date: new Date().toLocaleDateString('ru'), status: 'done'
-  });
-  saveState(); closeModal('buy-modal');
-  showToast('Покупка совершена! 🎉', 'success');
-}
-
-// ====== ADD ITEM ======
-let uploadedImg = null;
-function previewImage(input) {
-  const file = input.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = e => {
-    uploadedImg = e.target.result;
-    document.getElementById('preview-img').src = uploadedImg;
-    document.getElementById('img-preview').style.display = '';
-  };
-  reader.readAsDataURL(file);
-}
-
-function addItem() {
-  const u = state.users[state.currentUser];
-  if (!u) { showToast('Войди в аккаунт!'); return; }
-  const name = document.getElementById('item-name').value.trim();
-  const desc = document.getElementById('item-desc').value.trim();
-  const cat = document.getElementById('item-cat').value;
-  const price = parseInt(document.getElementById('item-price').value);
-  if (!name || !price) { showToast('Заполни название и цену!'); return; }
-  const emojis = { 'Аниме': '🎎', 'Игры': '🎮', 'Арт': '🖼️', 'Коллекции': '💎', 'Разное': '📦' };
-  state.items.unshift({
-    id: state.nextId++, name, desc, price, cat,
-    emoji: emojis[cat] || '📦',
-    seller: state.currentUser, badge: 'new',
-    img: uploadedImg, date: new Date().toISOString().split('T')[0]
-  });
-  uploadedImg = null;
-  document.getElementById('img-preview').style.display = 'none';
-  document.getElementById('item-name').value = '';
-  document.getElementById('item-desc').value = '';
-  document.getElementById('item-price').value = '';
-  saveState(); closeModal('add-item-modal'); renderItems();
-  showToast('Товар опубликован! 🌸', 'success');
-}
-
-// ====== PROFILE ======
-function renderProfile() {
-  const cont = document.getElementById('profile-content');
-  const u = state.currentUser ? state.users[state.currentUser] : null;
-  if (!u) {
-    cont.innerHTML = `<div class="empty-state"><div class="e-icon">🌸</div><p>Войди в аккаунт</p><button class="btn btn-primary" style="margin-top:16px" onclick="openModal('login-modal')">Войти</button></div>`;
-    return;
-  }
-  const myOrders = (state.orders[u.username] || []).length;
-  const myItems = state.items.filter(i => i.seller === u.username).length;
-  cont.innerHTML = `
-    <div class="profile-header">
-      <div class="profile-avatar"><svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="40" cy="40" r="40" fill="#fce7f3"/>
-        <ellipse cx="40" cy="52" rx="18" ry="12" fill="#f9a8d4"/>
-        <circle cx="40" cy="33" r="13" fill="#fecdd3"/>
-        <ellipse cx="34" cy="30" rx="4" ry="5" fill="white"/>
-        <ellipse cx="46" cy="30" rx="4" ry="5" fill="white"/>
-        <circle cx="34" cy="31" r="2.5" fill="#db2777"/>
-        <circle cx="46" cy="31" r="2.5" fill="#db2777"/>
-        <circle cx="35" cy="30.5" r="1" fill="white"/>
-        <circle cx="47" cy="30.5" r="1" fill="white"/>
-        <path d="M36 39 Q40 42 44 39" stroke="#db2777" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        <ellipse cx="29" cy="35" rx="5" ry="3" fill="#fda4af" opacity="0.6"/>
-        <ellipse cx="51" cy="35" rx="5" ry="3" fill="#fda4af" opacity="0.6"/>
-        <path d="M28 22 Q32 16 40 18 Q48 16 52 22" stroke="#c026d3" stroke-width="2" fill="none" stroke-linecap="round"/>
-      </svg></div>
-      <div class="profile-info">
-        <h2>@${u.username}</h2>
-        <p>${u.email} • С нами с ${u.joined}</p>
-        <div class="profile-badges">
-          ${u.isOwner ? '<span class="profile-badge badge-owner">👑 Владелец</span>' : ''}
-          <span class="profile-badge badge-verified">✓ Аккаунт</span>
+        <div class="nav-right" id="auth-zone">
+            <button class="btn btn-outline" onclick="toggleModal('login-modal')">Sign In</button>
+            <button class="btn btn-primary" onclick="toggleModal('reg-modal')">Join Now</button>
         </div>
-      </div>
-    </div>
+    </nav>
 
-    <div class="balance-card">
-      <div class="balance-label">Баланс аккаунта</div>
-      <div class="balance-amount">${u.balance.toLocaleString('ru')} ₽</div>
-      <div class="balance-actions">
-        <button class="btn-white" onclick="topUp()">+ Пополнить</button>
-        <button class="btn-white" onclick="showPage('orders');document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'))">📦 Покупки</button>
-      </div>
-    </div>
-
-    <div class="profile-stats">
-      <div class="stat-card"><div class="stat-num">${myOrders}</div><div class="stat-label">Покупок</div></div>
-      <div class="stat-card"><div class="stat-num">${myItems}</div><div class="stat-label">Товаров</div></div>
-      <div class="stat-card"><div class="stat-num">${u.balance.toLocaleString('ru')} ₽</div><div class="stat-label">Баланс</div></div>
-    </div>
-
-    ${u.isOwner || true ? `<button class="btn btn-primary" style="margin-bottom:16px" onclick="openModal('add-item-modal')">➕ Добавить товар</button>` : ''}
-  `;
-}
-
-function topUp() {
-  const u = state.users[state.currentUser];
-  if (!u) return;
-  const amount = prompt('Введи сумму пополнения (₽):');
-  const num = parseInt(amount);
-  if (!num || num <= 0) { showToast('Введи корректную сумму!'); return; }
-  u.balance += num;
-  saveState(); renderProfile();
-  showToast(`Баланс пополнен на ${num.toLocaleString('ru')} ₽! 🎉`, 'success');
-}
-
-// ====== ORDERS ======
-function renderOrders() {
-  const cont = document.getElementById('orders-content');
-  if (!state.currentUser) {
-    cont.innerHTML = `<div class="empty-state"><div class="e-icon">🛍️</div><p>Войди, чтобы увидеть покупки</p></div>`;
-    return;
-  }
-  const orders = state.orders[state.currentUser] || [];
-  if (!orders.length) {
-    cont.innerHTML = `<div class="empty-state"><div class="e-icon">📭</div><p>Покупок пока нет.<br>Загляни в магазин! 🌸</p><button class="btn btn-primary" style="margin-top:16px" onclick="showPage('home')">В магазин</button></div>`;
-    return;
-  }
-  cont.innerHTML = [...orders].reverse().map(o => `
-    <div class="order-item">
-      <div class="order-emoji">${o.emoji}</div>
-      <div class="order-info">
-        <div class="order-name">${o.name}</div>
-        <div class="order-date">${o.date}</div>
-      </div>
-      <div class="order-right">
-        <div class="order-price">${o.price.toLocaleString('ru')} ₽</div>
-        <span class="order-status ${o.status === 'done' ? 'status-done' : 'status-pending'}">${o.status === 'done' ? '✓ Выполнен' : '⏳ В обработке'}</span>
-      </div>
-    </div>
-  `).join('');
-}
-
-// ====== ADMIN ======
-function renderAdmin() {
-  const cont = document.getElementById('admin-content');
-  const u = state.currentUser ? state.users[state.currentUser] : null;
-  if (!u || !u.isOwner) {
-    cont.innerHTML = `<div class="empty-state"><div class="e-icon">🔒</div><p>Нет доступа</p></div>`;
-    return;
-  }
-  const totalOrders = Object.values(state.orders).reduce((a, b) => a + b.length, 0);
-  const totalRevenue = Object.values(state.orders).flat().reduce((a, b) => a + b.price, 0);
-  const totalUsers = Object.keys(state.users).length;
-
-  cont.innerHTML = `
-    <div class="admin-panel">
-      <h3>👑 Панель владельца Mikuru</h3>
-      <p>Управление магазином и пользователями</p>
-      <div class="admin-stats">
-        <div class="admin-stat"><div class="admin-stat-num">${state.items.length}</div><div class="admin-stat-label">Товаров</div></div>
-        <div class="admin-stat"><div class="admin-stat-num">${totalOrders}</div><div class="admin-stat-label">Заказов</div></div>
-        <div class="admin-stat"><div class="admin-stat-num">${totalUsers}</div><div class="admin-stat-label">Пользователей</div></div>
-        <div class="admin-stat"><div class="admin-stat-num">${totalRevenue.toLocaleString('ru')} ₽</div><div class="admin-stat-label">Оборот</div></div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:12px;margin-bottom:20px;flex-wrap:wrap">
-      <button class="btn btn-primary" onclick="openModal('add-item-modal')">➕ Добавить товар</button>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" onclick="adminTab(this,'admin-items')">🛍️ Товары</button>
-      <button class="tab" onclick="adminTab(this,'admin-users')">👥 Пользователи</button>
-      <button class="tab" onclick="adminTab(this,'admin-orders')">📦 Все заказы</button>
-    </div>
-
-    <div id="admin-items">
-      ${state.items.map(item => `
-        <div class="listing-manage">
-          <span style="font-size:28px">${item.emoji}</span>
-          <div class="listing-manage-info">
-            <div class="listing-manage-name">${item.name}</div>
-            <div class="listing-manage-meta">${item.cat} • ${item.price.toLocaleString('ru')} ₽ • @${item.seller}</div>
-          </div>
-          <div class="listing-manage-actions">
-            <button class="btn-small btn-delete" onclick="deleteItem(${item.id})">Удалить</button>
-          </div>
-        </div>
-      `).join('') || '<div class="empty-state"><div class="e-icon">📭</div><p>Товаров нет</p></div>'}
-    </div>
-
-    <div id="admin-users" style="display:none">
-      <table class="users-table">
-        <thead><tr><th>Пользователь</th><th>Email</th><th>Баланс</th><th>Роль</th><th>Действие</th></tr></thead>
-        <tbody>
-          ${Object.values(state.users).map(u => `
-            <tr>
-              <td><b>@${u.username}</b></td>
-              <td>${u.email || '—'}</td>
-              <td>${(u.balance||0).toLocaleString('ru')} ₽</td>
-              <td>${u.isOwner ? '<span class="profile-badge badge-owner" style="font-size:10px">OWNER</span>' : 'Пользователь'}</td>
-              <td>${!u.isOwner ? `<button class="btn-small btn-edit" onclick="addBalance('${u.username}')">+ Баланс</button>` : '—'}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </div>
-
-    <div id="admin-orders" style="display:none">
-      ${Object.entries(state.orders).flatMap(([user, orders]) =>
-        orders.map(o => `
-          <div class="order-item">
-            <div class="order-emoji">${o.emoji}</div>
-            <div class="order-info">
-              <div class="order-name">${o.name} <span style="color:var(--text-light);font-size:12px">• @${user}</span></div>
-              <div class="order-date">${o.date}</div>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Categories</h3>
+                <div class="cat-item active">✦ All Assets</div>
+                <div class="cat-item">🎎 Anime Culture</div>
+                <div class="cat-item">🎮 Gaming Gear</div>
+                <div class="cat-item">🎨 Digital Arts</div>
+                <div class="cat-item">💎 Rare Finds</div>
             </div>
-            <div class="order-right">
-              <div class="order-price">${o.price.toLocaleString('ru')} ₽</div>
-              <span class="order-status status-done">✓ Выполнен</span>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Price Range</h3>
+                <input type="number" placeholder="Min USD">
+                <input type="number" placeholder="Max USD">
+                <button class="btn btn-outline" style="width: 100%">Apply Filter</button>
             </div>
-          </div>
-        `)
-      ).join('') || '<div class="empty-state"><div class="e-icon">📭</div><p>Заказов нет</p></div>'}
+        </aside>
+
+        <main class="content">
+            <section class="hero-banner">
+                <span style="color: var(--accent); font-weight: 800; font-size: 12px; text-transform: uppercase;">Premium Access</span>
+                <h1>Discover Rare <br> Digital Treasures</h1>
+                <p style="color: var(--text-dim); max-width: 500px;">The world's first curated marketplace for high-end anime assets and gaming collectibles.</p>
+            </section>
+
+            <div class="grid" id="main-grid">
+                </div>
+        </main>
     </div>
-  `;
-}
 
-function adminTab(btn, tabId) {
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  btn.classList.add('active');
-  ['admin-items', 'admin-users', 'admin-orders'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.style.display = id === tabId ? '' : 'none';
-  });
-}
+    <div class="modal-overlay" id="login-modal" onclick="closeModals(event)">
+        <div class="modal">
+            <h2 style="margin-bottom: 10px; font-family: Montserrat;">Welcome Back</h2>
+            <p style="color: var(--text-dim); margin-bottom: 30px; font-size: 14px;">Enter your credentials to access your vault.</p>
+            <input type="text" placeholder="Username">
+            <input type="password" placeholder="Password">
+            <button class="btn btn-primary" style="width: 100%; padding: 16px;" onclick="mockLogin()">Authorize Access</button>
+        </div>
+    </div>
 
-function deleteItem(id) {
-  if (!confirm('Удалить товар?')) return;
-  state.items = state.items.filter(i => i.id !== id);
-  saveState(); renderAdmin(); renderItems();
-  showToast('Товар удалён!');
-}
+    <script>
+        // Mock Data for "Expensive" feel
+        const items = [
+            { id: 1, name: 'Cyberpunk Katana 2077', cat: 'Gaming', price: 12500, emoji: '🗡️', tag: 'Limited' },
+            { id: 2, name: 'Void Essence #042', cat: 'Art', price: 4200, emoji: '🌌', tag: 'Rare' },
+            { id: 3, name: 'Mecha Unit-01 Concept', cat: 'Anime', price: 8900, emoji: '🤖', tag: 'Exclusive' },
+            { id: 4, name: 'Neon Kitsune Mask', cat: 'Anime', price: 1500, emoji: '🦊', tag: 'New' },
+            { id: 5, name: 'Deep Sea Treasure', cat: 'Rare', price: 25000, emoji: '💎', tag: 'Legendary' },
+            { id: 6, name: 'Hacker Console UI', cat: 'Gaming', price: 600, emoji: '💻', tag: 'Common' }
+        ];
 
-function addBalance(username) {
-  const amount = prompt(`Добавить баланс для @${username} (₽):`);
-  const num = parseInt(amount);
-  if (!num || num <= 0) return;
-  state.users[username].balance = (state.users[username].balance || 0) + num;
-  saveState(); renderAdmin();
-  showToast(`Добавлено ${num} ₽ для @${username}`, 'success');
-}
+        function renderGrid() {
+            const grid = document.getElementById('main-grid');
+            grid.innerHTML = items.map(item => `
+                <div class="card">
+                    <div class="card-img">${item.emoji}</div>
+                    <div class="card-content">
+                        <span class="card-tag">${item.tag}</span>
+                        <h3 class="card-title">${item.name}</h3>
+                        <div class="card-footer">
+                            <span class="price">${item.price.toLocaleString()} ₽</span>
+                            <button class="btn btn-outline" style="padding: 8px 15px">View</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-// ====== HELPERS ======
-function openModal(id) { document.getElementById(id).classList.add('open'); }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+        function toggleModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
 
-document.querySelectorAll('.modal-overlay').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); });
-});
+        function closeModals(e) {
+            if(e.target.classList.contains('modal-overlay')) {
+                e.target.style.display = 'none';
+            }
+        }
 
-function showToast(msg, type) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.className = 'toast' + (type ? ' ' + type : '');
-  void t.offsetWidth; t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2800);
-}
+        function mockLogin() {
+            const zone = document.getElementById('auth-zone');
+            zone.innerHTML = `
+                <div class="balance-chip">54,000 ₽</div>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: #000; font-weight: 900; cursor: pointer;">P</div>
+            `;
+            document.getElementById('login-modal').style.display = 'none';
+        }
 
-// ====== INIT ======
-loadState();
-renderItems();
-if (state.currentUser) updateNavForUser();
-</script>
+        renderGrid();
+    </script>
 </body>
 </html>
